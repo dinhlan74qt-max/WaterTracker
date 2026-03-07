@@ -17,38 +17,46 @@ class HomePage extends StatelessWidget {
         }
 
         return Scaffold(
-          body: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFF4A90E2), Color(0xFF357ABD)],
-              ),
-            ),
-            child: SafeArea(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 10.h,
-                  ),
-                  child: Column(
-                    children: [
-                      _buildHeader(),
-                      SizedBox(height: 16.h),
-                      _buildWaterCircle(provider),
-                      SizedBox(height: 18.h),
-                      _buildQuickActions(provider),
-                      SizedBox(height: 16.h),
-                      _buildTodayStats(provider),
-                      SizedBox(height: 16.h),
-                      _buildBottomInfo(provider),
-                      SizedBox(height: 10.h),
-                    ],
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              return Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF4A90E2), Color(0xFF357ABD)],
                   ),
                 ),
-              ),
-            ),
+                child: SafeArea(
+                  child: SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 10.h,
+                        ),
+                        child: Column(
+                          children: [
+                            _buildHeader(),
+                            SizedBox(height: 16.h),
+                            _buildWaterCircle(provider),
+                            SizedBox(height: 18.h),
+                            _buildQuickActions(provider),
+                            SizedBox(height: 16.h),
+                            _buildTodayStats(provider),
+                            SizedBox(height: 16.h),
+                            _buildBottomInfo(provider),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         );
       },

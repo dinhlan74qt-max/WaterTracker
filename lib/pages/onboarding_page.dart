@@ -18,7 +18,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   final List<OnboardingStep> _steps = [
     OnboardingStep(
-      title: 'Chào mừng đến với Water Tracker!',
+      title: 'Chào mừng đến với DrinkUp!',
       description:
           'Ứng dụng giúp bạn theo dõi và duy trì thói quen uống nước lành mạnh.',
       icon: Icons.water_drop,
